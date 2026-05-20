@@ -1,0 +1,41 @@
+<navigation-bar title="历史项目" color="black" background="#F4F7F8"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page-content">
+    <view class="page-header">
+      <text class="page-title">历史项目</text>
+      <text class="page-subtitle">查看、复盘或删除已经创建的评价项目。</text>
+    </view>
+
+    <view wx:if="{{loading}}" class="spinner">
+      <text class="caption">加载中...</text>
+    </view>
+
+    <view wx:elif="{{projects.length === 0}}" class="empty-state">
+      <text>暂无历史项目</text>
+    </view>
+
+    <view wx:else class="project-list">
+      <view
+        wx:for="{{projects}}"
+        wx:key="id"
+        class="project-card card"
+      >
+        <view class="card-top" bindtap="onProjectTap" data-id="{{item.id}}">
+          <view class="project-main">
+            <text class="project-name">{{item.name}}</text>
+            <text class="project-desc">{{item.description || '暂无描述'}}</text>
+          </view>
+          <text class="arrow">→</text>
+        </view>
+        <view class="card-bottom">
+          <view class="meta">
+            <text class="meta-tag" wx:if="{{item.scene}}">{{item.scene}}</text>
+            <text class="meta-date">{{item.created_at}}</text>
+          </view>
+          <text class="delete-btn" bindtap="onDelete" data-id="{{item.id}}" data-name="{{item.name}}">删除</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</scroll-view>

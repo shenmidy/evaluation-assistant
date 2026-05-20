@@ -1,0 +1,111 @@
+<navigation-bar title="评价指标" color="black" background="#F4F7F8"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page-content">
+    <view class="page-header">
+      <text class="page-title">{{projectName}}</text>
+      <text class="page-subtitle">指标决定“按什么比较”。正向表示越高越好，负向表示越低越好。</text>
+    </view>
+
+    <!-- AI button -->
+    <view class="top-actions">
+      <button class="btn-secondary btn-sm ai-btn" bindtap="onAiRecommend" loading="{{aiLoading}}">
+        不确定怎么选？让 AI 推荐指标
+      </button>
+    </view>
+
+    <!-- Criteria list -->
+    <view class="list-section">
+      <view class="section-head">
+        <text class="section-title">评价指标 ({{criteria.length}})</text>
+        <text class="section-note">权重越高影响越大</text>
+      </view>
+      <view wx:if="{{criteria.length === 0}}" class="empty-state">
+        <text>尚未添加评价指标</text>
+      </view>
+      <view wx:else class="list">
+        <view wx:for="{{criteria}}" wx:key="id" class="list-item">
+          <view class="list-index">{{index + 1}}</view>
+          <view class="list-content">
+            <view class="criterion-row">
+              <text class="list-name">{{item.name}}</text>
+              <view class="tag tag-{{item.type === 'benefit' ? 'benefit' : 'cost'}}">
+                {{item.type === 'benefit' ? '正向' : '负向'}}
+              </view>
+            </view>
+            <text class="criterion-weight">偏好权重: {{item.user_weight}}</text>
+          </view>
+          <view class="list-actions">
+            <text class="action-btn" bindtap="onStartEdit" data-item="{{item}}">编辑</text>
+            <text class="action-btn danger" bindtap="onDelete" data-id="{{item.id}}" data-name="{{item.name}}">删除</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Add button -->
+    <view class="add-wrap">
+      <button class="btn-secondary" bindtap="onShowForm">+ 添加评价指标</button>
+    </view>
+
+    <!-- Preference ratio -->
+    <view class="ratio-section card">
+      <text class="form-label">用户偏好占比</text>
+      <view class="slider-wrap">
+        <slider
+          min="0"
+          max="100"
+          value="{{preferenceRatio}}"
+          activeColor="#1a1a1a"
+          backgroundColor="#e5e5e5"
+          block-size="20"
+          bindchange="onRatioChange"
+        />
+        <text class="slider-value">{{preferenceRatio}}%</text>
+      </view>
+      <text class="form-hint">
+        {{preferenceRatio == 0 ? '完全采用熵权法' : preferenceRatio == 100 ? '完全采用用户偏好' : '偏好 ' + preferenceRatio + '% / 熵权 ' + (100 - preferenceRatio) + '%'}}
+      </text>
+      <button class="btn-secondary btn-sm" bindtap="onSaveRatio" style="margin-top: 16rpx;">更新偏好占比</button>
+    </view>
+
+    <!-- Tip -->
+    <view class="tip">
+      <text class="tip-text">示例：价格通常是负向指标，评分、续航、性能通常是正向指标。</text>
+    </view>
+
+    <view class="submit-wrap">
+      <button class="btn-primary" bindtap="onContinue">下一步：录入数据</button>
+    </view>
+  </view>
+</scroll-view>
+
+<!-- Add/Edit Modal -->
+<view wx:if="{{showForm}}" class="modal-mask" bindtap="onHideForm">
+  <view class="modal" catchtap="">
+    <text class="modal-title">{{editingId ? '编辑指标' : '添加指标'}}</text>
+    <view class="form-group">
+      <text class="form-label">指标名称</text>
+      <input class="form-input" placeholder="例如：价格" value="{{formName}}" bindinput="onNameInput" />
+    </view>
+    <view class="form-group">
+      <text class="form-label">指标类型</text>
+      <picker mode="selector" range="{{typeOptions}}" range-key="label" bindchange="onTypeChange">
+        <view class="form-input picker-value">
+          <text>{{formType === 'benefit' ? '正向指标 (越高越好)' : '负向指标 (越低越好)'}}</text>
+        </view>
+      </picker>
+    </view>
+    <view class="form-group">
+      <text class="form-label">用户偏好权重</text>
+      <input class="form-input" type="digit" placeholder="例如：30" value="{{formWeight}}" bindinput="onWeightInput" />
+      <text class="form-hint">只需要填写相对重要程度，系统会自动归一化。</text>
+    </view>
+    <view class="modal-btns">
+      <button class="btn-secondary btn-sm" bindtap="onHideForm">取消</button>
+      <button class="btn-primary btn-sm" bindtap="{{editingId ? 'onUpdateCriterion' : 'onSaveCriterion'}}">
+        {{editingId ? '保存' : '添加'}}
+      </button>
+    </view>
+  </view>
+</view>

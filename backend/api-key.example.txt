@@ -1,0 +1,1 @@
+# Copy this file to api-key.txt and paste your AI API key there for local development.

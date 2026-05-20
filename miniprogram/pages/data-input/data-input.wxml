@@ -1,0 +1,62 @@
+<navigation-bar title="数据录入" color="black" background="#F4F7F8"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page-content">
+    <view class="page-header">
+      <text class="page-title">{{projectName}}</text>
+      <text class="page-subtitle">按表格填入真实数据。正向指标数值越大越好，负向指标数值越小越好。</text>
+    </view>
+
+    <view wx:if="{{alternatives.length === 0 || criteria.length === 0}}" class="empty-state">
+      <text>请先设置候选对象和评价指标</text>
+    </view>
+
+    <view wx:else class="table-wrap">
+      <view class="table-tip">
+        <text>横向滑动可查看全部指标</text>
+      </view>
+      <scroll-view class="table-scroll" scroll-x type="list">
+        <view class="table">
+          <view class="table-row header-row">
+            <view class="table-cell header-cell alt-col">候选对象</view>
+            <view
+              wx:for="{{criteria}}"
+              wx:key="id"
+              class="table-cell header-cell data-col"
+            >
+              <text>{{item.name}}</text>
+              <view class="tag tag-{{item.type === 'benefit' ? 'benefit' : 'cost'}}">
+                {{item.type === 'benefit' ? '正向' : '负向'}}
+              </view>
+            </view>
+          </view>
+
+          <view wx:for="{{alternatives}}" wx:key="id" wx:for-item="alt" wx:for-index="altIdx" class="table-row">
+            <view class="table-cell alt-col alt-name">{{alt.name}}</view>
+            <view
+              wx:for="{{alt.cellValues}}"
+              wx:key="*this"
+              wx:for-item="cellVal"
+              wx:for-index="criIdx"
+              class="table-cell data-col"
+            >
+              <input
+                class="data-input"
+                type="digit"
+                placeholder="0"
+                value="{{cellVal}}"
+                bindblur="onCellBlur"
+                data-alt-idx="{{altIdx}}"
+                data-cri-idx="{{criIdx}}"
+              />
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view wx:if="{{alternatives.length > 0 && criteria.length > 0}}" class="submit-wrap">
+      <button class="btn-primary" bindtap="onSaveAndAnalyze">保存数据并开始分析</button>
+    </view>
+  </view>
+</scroll-view>

@@ -1,0 +1,85 @@
+<navigation-bar title="" back="{{false}}" color="black" background="#F4F7F8"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="home">
+    <view class="hero">
+      <view class="hero-badge">
+        <text class="hero-icon">评</text>
+      </view>
+      <text class="hero-title">评价助手</text>
+      <text class="hero-desc">把候选对象、评价指标和数据放在一起，快速得到更清晰的排序结果。</text>
+    </view>
+
+    <view class="actions">
+      <view class="action-card primary-action" bindtap="onCreateProject">
+        <view class="action-top">
+          <view class="action-icon-wrap"><text class="action-icon">+</text></view>
+          <text class="action-tag">推荐</text>
+        </view>
+        <text class="action-label">手动创建评价</text>
+        <text class="action-hint">适合逐步录入对象、指标和分值</text>
+      </view>
+      <view class="action-card" bindtap="onExcelImport">
+        <view class="action-top">
+          <view class="action-icon-wrap action-icon-import"><text class="action-icon">↓</text></view>
+        </view>
+        <text class="action-label">Excel 一键导入</text>
+        <text class="action-hint">适合已有表格数据时快速分析</text>
+      </view>
+    </view>
+
+    <view class="guide-card">
+      <text class="guide-title">怎么用</text>
+      <view class="guide-steps">
+        <view class="guide-step">
+          <text class="step-num">1</text>
+          <view class="step-copy">
+            <text class="step-title">添加候选对象</text>
+            <text class="step-desc">例如不同方案、产品或供应商</text>
+          </view>
+        </view>
+        <view class="guide-step">
+          <text class="step-num">2</text>
+          <view class="step-copy">
+            <text class="step-title">设置评价指标</text>
+            <text class="step-desc">区分越高越好或越低越好</text>
+          </view>
+        </view>
+        <view class="guide-step">
+          <text class="step-num">3</text>
+          <view class="step-copy">
+            <text class="step-title">录入数据并分析</text>
+            <text class="step-desc">自动计算权重、得分和排名</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{recentProjects.length > 0}}" class="section">
+      <view class="section-header">
+        <text class="section-title">最近项目</text>
+        <text class="section-link" bindtap="onViewHistory">查看全部</text>
+      </view>
+      <view class="project-list">
+        <view
+          wx:for="{{recentProjects}}"
+          wx:key="id"
+          class="project-item"
+          bindtap="onProjectTap"
+          data-id="{{item.id}}"
+        >
+          <view class="project-info">
+            <text class="project-name">{{item.name}}</text>
+            <text class="project-meta">{{item.scene || '未分类'}} · {{item.created_at}}</text>
+          </view>
+          <text class="project-arrow">→</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:else class="empty-recent">
+      <text class="empty-title">还没有项目</text>
+      <text class="empty-desc">从上面的两个入口开始，完成一次评价后会显示在这里。</text>
+    </view>
+  </view>
+</scroll-view>

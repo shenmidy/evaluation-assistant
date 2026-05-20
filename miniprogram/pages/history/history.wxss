@@ -1,0 +1,86 @@
+.page-content { padding-bottom: 60rpx; }
+
+.project-list {
+  display: flex;
+  flex-direction: column;
+}
+.project-card {
+  margin-bottom: 14rpx;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16rpx;
+}
+.card-top:active .project-name {
+  opacity: 0.7;
+}
+.project-main {
+  flex: 1;
+  min-width: 0;
+}
+.project-name {
+  display: block;
+  font-size: 31rpx;
+  font-weight: 750;
+  color: var(--text-primary);
+  margin-bottom: 8rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.project-desc {
+  font-size: 26rpx;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  display: block;
+}
+.arrow {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 999rpx;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 30rpx;
+  text-align: center;
+  line-height: 48rpx;
+  flex-shrink: 0;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 18rpx;
+  padding-top: 18rpx;
+  border-top: 2rpx solid var(--border-light);
+}
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  min-width: 0;
+}
+.meta-tag {
+  font-size: 22rpx;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 6rpx 14rpx;
+  border-radius: 999rpx;
+}
+.meta-date {
+  font-size: 22rpx;
+  color: var(--text-tertiary);
+}
+.delete-btn {
+  font-size: 26rpx;
+  color: var(--danger);
+  padding: 6rpx 8rpx;
+}
+.delete-btn:active {
+  opacity: 0.7;
+}

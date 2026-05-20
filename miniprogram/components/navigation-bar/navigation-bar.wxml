@@ -1,0 +1,41 @@
+<view class="nav-bar {{extClass}}" style="height: {{navHeight}}px; {{displayStyle}};">
+  <view class="nav-inner" style="padding-top: {{statusBarHeight}}px; color: {{color}}; background: {{background}};">
+    <!-- 左侧 -->
+    <view class="nav-left" style="{{sideWidth}}">
+      <block wx:if="{{back || homeButton}}">
+        <block wx:if="{{back}}">
+          <view class="nav-back-area" bindtap="back" hover-class="nav-back-active">
+            <view class="nav-back-arrow"></view>
+          </view>
+        </block>
+        <block wx:if="{{homeButton}}">
+          <view class="nav-home-area" bindtap="home" hover-class="nav-back-active">
+            <view class="nav-home-icon"></view>
+          </view>
+        </block>
+      </block>
+      <block wx:else>
+        <slot name="left"></slot>
+      </block>
+    </view>
+
+    <!-- 中间标题 -->
+    <view class="nav-center">
+      <view wx:if="{{loading}}" class="nav-loading"></view>
+      <block wx:if="{{title}}">
+        <text>{{title}}</text>
+      </block>
+      <block wx:else>
+        <slot name="center"></slot>
+      </block>
+    </view>
+
+    <!-- 右侧 - 与左侧同宽以保证标题居中 -->
+    <view class="nav-right" style="{{sideWidth}}">
+      <slot name="right"></slot>
+    </view>
+  </view>
+</view>
+
+<!-- 占位 -->
+<view style="height: {{navHeight}}px;"></view>

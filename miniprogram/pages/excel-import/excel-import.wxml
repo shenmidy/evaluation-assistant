@@ -1,0 +1,122 @@
+<navigation-bar title="Excel 导入" color="black" background="#F4F7F8"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page-content">
+    <view class="page-header">
+      <text class="page-title">Excel 导入评价</text>
+      <text class="page-subtitle">上传 Excel 表格快速创建评价项目</text>
+    </view>
+
+    <!-- Step 1: Upload -->
+    <view wx:if="{{step === 'upload'}}" class="upload-section">
+      <view class="upload-area" bindtap="onChooseFile">
+        <text class="upload-icon">↑</text>
+        <text class="upload-label">点击选择 Excel 文件</text>
+        <text class="upload-hint">支持 .xlsx / .xls 格式</text>
+      </view>
+      <view class="template-tip card-flat">
+        <text class="template-title">模板格式说明</text>
+        <text class="template-desc">第一行为指标名称，第一列为候选对象名称。导入后仍可确认指标类型和权重。</text>
+        <view class="template-table">
+          <view class="t-row">
+            <view class="t-cell t-header">候选对象</view>
+            <view class="t-cell t-header">价格</view>
+            <view class="t-cell t-header">评分</view>
+            <view class="t-cell t-header">续航</view>
+          </view>
+          <view class="t-row"><view class="t-cell">A耳机</view><view class="t-cell">199</view><view class="t-cell">4.6</view><view class="t-cell">30</view></view>
+          <view class="t-row"><view class="t-cell">B耳机</view><view class="t-cell">299</view><view class="t-cell">4.8</view><view class="t-cell">40</view></view>
+          <view class="t-row"><view class="t-cell">C耳机</view><view class="t-cell">159</view><view class="t-cell">4.4</view><view class="t-cell">25</view></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Step 2: Preview & Config -->
+    <view wx:if="{{step === 'preview' && parsedData}}" class="preview-section">
+      <!-- File info -->
+      <view class="file-info card-flat">
+        <text class="file-label">已上传：{{fileName}}</text>
+        <text class="file-reset" bindtap="onReset">重新选择</text>
+      </view>
+
+      <!-- Data preview -->
+      <view class="preview-title">数据预览</view>
+      <scroll-view class="preview-table-scroll" scroll-x type="list">
+        <view class="preview-table">
+          <view class="p-row p-header">
+            <view class="p-cell p-alt">候选对象</view>
+            <view wx:for="{{parsedData.criteria}}" wx:key="*this" wx:for-item="c" class="p-cell p-data">{{c}}</view>
+          </view>
+          <view wx:for="{{previewRows}}" wx:key="name" wx:for-item="row" class="p-row">
+            <view class="p-cell p-alt">{{row.name}}</view>
+            <view wx:for="{{row.cells}}" wx:key="*this" wx:for-item="val" class="p-cell p-data">{{val}}</view>
+          </view>
+        </view>
+      </scroll-view>
+
+      <!-- AI Detect -->
+      <view class="ai-detect-section">
+        <button class="btn-secondary btn-sm" bindtap="onAiDetect" loading="{{aiDetecting}}">
+          AI 自动判断指标类型
+        </button>
+        <view wx:if="{{detectedTypes}}" class="detected-info">
+          <text class="detected-label">AI 判断结果已应用，请确认：</text>
+        </view>
+      </view>
+
+      <!-- Criteria type & weight config -->
+      <view class="criteria-config">
+        <text class="config-title">指标类型与偏好权重</text>
+        <text class="config-desc">点击正向/负向可切换；权重填写相对重要程度即可。</text>
+        <view wx:for="{{parsedData.criteria}}" wx:key="*this" wx:for-index="idx" class="config-item">
+          <text class="config-name">{{item}}</text>
+          <view class="config-controls">
+            <view
+              class="type-toggle tag tag-{{criteriaTypes[idx] === 'benefit' ? 'benefit' : 'cost'}}"
+              bindtap="onTypeToggle"
+              data-idx="{{idx}}"
+            >
+              {{criteriaTypes[idx] === 'benefit' ? '正向' : '负向'}}
+            </view>
+            <input
+              class="weight-input"
+              type="digit"
+              value="{{criteriaWeights[idx]}}"
+              bindinput="onWeightInput"
+              data-idx="{{idx}}"
+            />
+            <text class="weight-suffix">权重</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Project info -->
+      <view class="project-info-section">
+        <text class="config-title">项目信息</text>
+        <view class="form-group">
+          <text class="form-label">项目名称 *</text>
+          <input class="form-input" placeholder="例如：耳机购买决策" value="{{projectName}}" bindinput="onNameInput" />
+        </view>
+        <view class="form-group">
+          <text class="form-label">评价场景</text>
+          <picker mode="selector" range="{{sceneOptions}}" bindchange="onSceneChange">
+            <view class="form-input picker-value">
+              <text class="{{scene ? '' : 'placeholder'}}">{{scene || '请选择'}}</text>
+            </view>
+          </picker>
+        </view>
+        <view class="form-group">
+          <text class="form-label">用户偏好占比</text>
+          <view class="slider-wrap">
+            <slider min="0" max="100" value="{{preferenceRatio}}" activeColor="#1a1a1a" backgroundColor="#e5e5e5" block-size="20" bindchange="onRatioChange" />
+            <text class="slider-value">{{preferenceRatio}}%</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="submit-wrap">
+        <button class="btn-primary" bindtap="onConfirmImport">确认导入</button>
+      </view>
+    </view>
+  </view>
+</scroll-view>

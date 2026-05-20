@@ -1,0 +1,86 @@
+<navigation-bar title="项目详情" color="black" background="#F4F7F8"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view wx:if="{{loading}}" class="spinner">
+    <text class="caption">加载中...</text>
+  </view>
+
+  <view wx:else class="page-content">
+    <!-- Project info -->
+    <view class="card">
+      <text class="detail-kicker">项目概览</text>
+      <text class="detail-title">{{project.name}}</text>
+      <text class="detail-desc" wx:if="{{project.description}}">{{project.description}}</text>
+      <view class="detail-meta">
+        <text class="meta-item" wx:if="{{project.scene}}">{{project.scene}}</text>
+        <text class="meta-item">偏好占比 {{preferenceRatioText}}</text>
+        <text class="meta-item">{{project.created_at}}</text>
+      </view>
+    </view>
+
+    <!-- Alternatives -->
+    <view class="card">
+      <text class="section-title">候选对象 ({{alternatives.length}})</text>
+      <view class="tag-list">
+        <view wx:for="{{alternatives}}" wx:key="id" class="info-tag">{{item.name}}</view>
+      </view>
+    </view>
+
+    <!-- Criteria -->
+    <view class="card">
+      <text class="section-title">评价指标 ({{criteria.length}})</text>
+      <view class="criteria-info-list">
+        <view wx:for="{{criteria}}" wx:key="id" class="cri-item">
+          <text class="cri-name">{{item.name}}</text>
+          <view class="tag tag-{{item.type === 'benefit' ? 'benefit' : 'cost'}}">
+            {{item.type === 'benefit' ? '正向' : '负向'}}
+          </view>
+          <text class="cri-weight">权重: {{item.user_weight}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- Values Table -->
+    <view wx:if="{{values.length > 0}}" class="card">
+      <text class="section-title">原始数据</text>
+      <scroll-view class="detail-table-scroll" scroll-x type="list">
+        <view class="detail-table">
+          <view class="d-row d-header">
+            <view class="d-cell d-alt">候选对象</view>
+            <view wx:for="{{criteria}}" wx:key="id" class="d-cell d-val">{{item.name}}</view>
+          </view>
+          <view wx:for="{{alternatives}}" wx:key="id" wx:for-item="alt" class="d-row">
+            <view class="d-cell d-alt">{{alt.name}}</view>
+            <view wx:for="{{alt.cellValues}}" wx:key="*this" wx:for-item="val" class="d-cell d-val">
+              {{val}}
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- Results -->
+    <view wx:if="{{resultsRanking.length > 0}}" class="card">
+      <text class="section-title">分析结果</text>
+      <view class="result-ranking">
+        <view wx:for="{{resultsRanking}}" wx:key="alternative_id" class="rank-item">
+          <view class="rank-badge">{{item.rank}}</view>
+          <text class="rank-name">{{item.name}}</text>
+          <text class="rank-score">{{item.scoreDisplay}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- AI Explanation -->
+    <view wx:if="{{aiExplanationText}}" class="card">
+      <text class="section-title">AI 分析说明</text>
+      <text class="ai-body">{{aiExplanationText}}</text>
+    </view>
+
+    <!-- Actions -->
+    <view class="detail-actions">
+      <button class="btn-primary" bindtap="onReAnalyze">重新分析</button>
+      <button class="btn-danger" bindtap="onDelete">删除项目</button>
+    </view>
+  </view>
+</scroll-view>

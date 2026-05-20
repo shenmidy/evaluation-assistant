@@ -1,0 +1,67 @@
+<navigation-bar title="候选对象" color="black" background="#F4F7F8"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page-content">
+    <view class="page-header">
+      <text class="page-title">{{projectName}}</text>
+      <text class="page-subtitle">添加要比较的对象，例如方案、产品、供应商或候选人。</text>
+    </view>
+
+    <!-- Add input -->
+    <view class="add-bar">
+      <input
+        class="form-input add-input"
+        placeholder="输入候选对象名称"
+        value="{{inputValue}}"
+        bindinput="onInputChange"
+        bindconfirm="onAdd"
+      />
+      <button class="btn-primary btn-sm add-btn" bindtap="onAdd">添加</button>
+    </view>
+
+    <!-- Alternatives list -->
+    <view class="list-section">
+      <view class="section-head">
+        <text class="section-title">候选对象 ({{alternatives.length}})</text>
+        <text class="section-note">建议至少 3 个</text>
+      </view>
+      <view wx:if="{{alternatives.length === 0}}" class="empty-state">
+        <text>尚未添加候选对象</text>
+      </view>
+      <view wx:else class="list">
+        <view wx:for="{{alternatives}}" wx:key="id" class="list-item">
+          <view class="list-index">{{index + 1}}</view>
+          <view class="list-content" wx:if="{{editingId !== item.id}}">
+            <text class="list-name">{{item.name}}</text>
+          </view>
+          <view class="list-content" wx:else>
+            <input
+              class="form-input edit-input"
+              value="{{editingValue}}"
+              bindinput="onEditInput"
+              bindconfirm="onSaveEdit"
+              focus
+            />
+          </view>
+          <view class="list-actions" wx:if="{{editingId !== item.id}}">
+            <text class="action-btn" bindtap="onStartEdit" data-id="{{item.id}}" data-name="{{item.name}}">编辑</text>
+            <text class="action-btn danger" bindtap="onDelete" data-id="{{item.id}}" data-name="{{item.name}}">删除</text>
+          </view>
+          <view class="list-actions" wx:else>
+            <text class="action-btn" bindtap="onSaveEdit">保存</text>
+            <text class="action-btn" bindtap="onCancelEdit">取消</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Tip -->
+    <view class="tip">
+      <text class="tip-text">候选对象越完整，最终排序越可靠。下一步会为这些对象设置统一评价指标。</text>
+    </view>
+
+    <view class="submit-wrap">
+      <button class="btn-primary" bindtap="onContinue">下一步：设置评价指标</button>
+    </view>
+  </view>
+</scroll-view>

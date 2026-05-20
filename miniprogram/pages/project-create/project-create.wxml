@@ -1,0 +1,74 @@
+<navigation-bar title="创建项目" color="black" background="#F4F7F8"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view class="page-content">
+    <view class="page-header">
+      <text class="page-title">新建评价项目</text>
+      <text class="page-subtitle">先说明“要评什么”，后面会继续添加候选对象和评价指标。</text>
+    </view>
+
+    <view class="flow-card">
+      <view class="flow-item active"><text>1</text><text>项目信息</text></view>
+      <view class="flow-line"></view>
+      <view class="flow-item"><text>2</text><text>候选对象</text></view>
+      <view class="flow-line"></view>
+      <view class="flow-item"><text>3</text><text>指标数据</text></view>
+    </view>
+
+    <view class="form">
+      <view class="form-group">
+        <text class="form-label">项目名称 *</text>
+        <input
+          class="form-input"
+          placeholder="例如：耳机购买决策"
+          value="{{name}}"
+          bindinput="onNameInput"
+          maxlength="30"
+        />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">项目描述</text>
+        <textarea
+          class="form-textarea"
+          placeholder="简要描述评价目的和背景（选填）"
+          value="{{description}}"
+          bindinput="onDescInput"
+          maxlength="200"
+        />
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">评价场景</text>
+        <picker mode="selector" range="{{sceneOptions}}" bindchange="onSceneChange">
+          <view class="form-input picker-value">
+            <text class="{{scene ? '' : 'placeholder'}}">{{scene || '请选择评价场景'}}</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-group">
+        <text class="form-label">用户偏好占比</text>
+        <view class="slider-wrap">
+          <slider
+            min="0"
+            max="100"
+            value="{{preferenceRatio * 100}}"
+            activeColor="#1a1a1a"
+            backgroundColor="#e5e5e5"
+            block-size="20"
+            bindchange="onRatioChange"
+          />
+          <text class="slider-value">{{preferenceRatio * 100}}%</text>
+        </view>
+        <text class="form-hint">
+          {{preferenceRatio == 0 ? '完全依赖熵权法客观计算' : preferenceRatio == 1 ? '完全采用用户偏好权重' : '偏好权重占 ' + preferenceRatio * 100 + '%，熵权法占 ' + (100 - preferenceRatio * 100) + '%'}}
+        </text>
+      </view>
+    </view>
+
+    <view class="submit-wrap">
+      <button class="btn-primary" bindtap="onSubmit">创建项目并继续</button>
+    </view>
+  </view>
+</scroll-view>

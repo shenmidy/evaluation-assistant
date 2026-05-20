@@ -1,0 +1,107 @@
+<navigation-bar title="分析结果" color="black" background="#F4F7F8"></navigation-bar>
+
+<scroll-view class="scrollarea" scroll-y type="list">
+  <view wx:if="{{loading}}" class="spinner">
+    <text class="caption">正在计算分析结果...</text>
+  </view>
+
+  <view wx:else class="page-content">
+    <!-- Recommended -->
+    <view class="recommend-card">
+      <text class="rec-label">综合评分最高</text>
+      <text class="rec-name">{{recommended.name}}</text>
+      <text class="rec-score">综合得分 {{recScore}}</text>
+      <view class="rec-badge">第 {{recommended.rank}} 名</view>
+    </view>
+
+    <!-- Ranking Chart -->
+    <view class="section-card">
+      <text class="section-title">得分排名</text>
+      <view class="bar-chart">
+        <view wx:for="{{ranking}}" wx:key="alternative_id" class="bar-item">
+          <view class="bar-label">
+            <text class="bar-rank">{{item.rank}}</text>
+            <text class="bar-name">{{item.name}}</text>
+          </view>
+          <view class="bar-track">
+            <view class="bar-fill" style="width: {{item.barWidth}}%;">
+              <text class="bar-value">{{item.scoreDisplay}}</text>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- Weights -->
+    <view class="section-card">
+      <text class="section-title">指标权重</text>
+      <view class="weights-table">
+        <view class="w-row w-header">
+          <view class="w-cell w-name">指标</view>
+          <view class="w-cell w-type">类型</view>
+          <view class="w-cell w-val">熵权法</view>
+          <view class="w-cell w-val">用户偏好</view>
+          <view class="w-cell w-val w-final">最终权重</view>
+        </view>
+        <view wx:for="{{weights}}" wx:key="criterion_id" class="w-row">
+          <view class="w-cell w-name">{{item.criterion_name}}</view>
+          <view class="w-cell w-type">
+            <view class="tag tag-{{item.type === 'benefit' ? 'benefit' : 'cost'}}">
+              {{item.type === 'benefit' ? '正向' : '负向'}}
+            </view>
+          </view>
+          <view class="w-cell w-val">{{item.entropyDisplay}}%</view>
+          <view class="w-cell w-val">{{item.userDisplay}}%</view>
+          <view class="w-cell w-val w-final">{{item.finalDisplay}}%</view>
+        </view>
+      </view>
+      <view class="ratio-info">
+        <text class="ratio-text">用户偏好占比：{{ratioDisplay}}% ｜ 熵权法占比：{{entropyRatioDisplay}}%</text>
+      </view>
+    </view>
+
+    <!-- AI Explanation -->
+    <view class="section-card">
+      <view class="section-header-row">
+        <text class="section-title">AI 分析说明</text>
+      </view>
+      <view wx:if="{{!aiExplanation && !aiLoading}}" class="ai-placeholder">
+        <text class="ai-hint">想知道为什么这样排序？可以生成一段结果解读。</text>
+        <button class="btn-secondary btn-sm" bindtap="onAiExplain">生成 AI 分析说明</button>
+      </view>
+      <view wx:if="{{aiLoading}}" class="spinner">
+        <text class="caption">AI 分析中...</text>
+      </view>
+      <view wx:if="{{aiExplanation}}" class="ai-content">
+        <text class="ai-text">{{aiExplanation}}</text>
+      </view>
+      <view wx:if="{{aiError}}" class="ai-error">
+        <text class="caption">AI 分析暂时不可用</text>
+      </view>
+    </view>
+
+    <!-- Score Table -->
+    <view class="section-card">
+      <text class="section-title">详细得分</text>
+      <text class="section-desc">分数用于横向比较，越高代表综合表现越好。</text>
+      <view class="score-table">
+        <view wx:for="{{ranking}}" wx:key="alternative_id" class="score-row">
+          <view class="score-left">
+            <text class="score-rank">{{item.rank}}</text>
+            <text class="score-name">{{item.name}}</text>
+          </view>
+          <view class="score-right">
+            <view class="score-bar-bg">
+              <view class="score-bar-fill" style="width: {{item.barWidth}}%;"></view>
+            </view>
+            <text class="score-num">{{item.scoreDisplay}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="submit-wrap">
+      <button class="btn-primary" bindtap="onBackHome">返回首页</button>
+    </view>
+  </view>
+</scroll-view>
